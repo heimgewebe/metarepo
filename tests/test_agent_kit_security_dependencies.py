@@ -11,6 +11,8 @@ except ModuleNotFoundError:  # Python 3.10 compatibility
 ROOT = Path(__file__).resolve().parents[1]
 AGENT_KIT = ROOT / "templates" / "agent-kit"
 PATCHED_FLOORS = {
+    "anyio": (4, 14, 2),
+    "certifi": (2026, 10, 18),
     "langchain-core": (1, 2, 22),
     "langgraph-checkpoint": (3, 0, 0),
     "orjson": (3, 11, 6),
@@ -62,7 +64,12 @@ def test_agent_kit_declares_only_used_runtime_dependencies() -> None:
     langgraph_version = _exact_langgraph_pin(document)
 
     assert _locked_packages()["langgraph"] == langgraph_version
-    assert constraints == ["orjson>=3.11.6", "urllib3>=2.7.0"]
+    assert constraints == [
+        "anyio>=4.14.2",
+        "certifi>=2026.10.18",
+        "orjson>=3.11.6",
+        "urllib3>=2.7.0",
+    ]
     assert not any(dependency.startswith("langchain") for dependency in dependencies)
 
 
