@@ -24,6 +24,7 @@ LOCAL_MCP_PATCHED_FLOORS = {
     "fast-uri": (3, 1, 4),
     "hono": (4, 12, 25),
     "path-to-regexp": (8, 4, 0),
+    "proxy-addr": (2, 0, 8),
 }
 
 
