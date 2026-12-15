@@ -12,14 +12,13 @@ except (ImportError, ModuleNotFoundError):
 ROOT = Path(__file__).resolve().parents[2]
 FLEET = ROOT / "fleet" / "repos.yml"
 
-DEFAULT_BRANCH_NAME = "feat/agents-and-contracts-wave-1"
-PR_TITLE = "feat: adopt agent-kit + contracts (wave 1)"
+DEFAULT_BRANCH_NAME = "feat/contracts-wave-1"
+PR_TITLE = "feat: adopt contracts (wave 1)"
 PR_BODY = textwrap.dedent("""\
-  This PR introduces the **agent-kit** skeleton and the base **contracts**.
+  This PR updates the shared contracts.
 
-  - add `templates/agent-kit/**`
-  - add `contracts/agent.tool.schema.json`
-  - add `contracts/intent.event.schema.json` (chronik only)
+  - sync `contracts/agent.tool.schema.json`
+  - sync `contracts/intent.event.schema.json` (chronik only)
   - docs: linked from metarepo
 
   Fleet wave-1 rollout. Label: `fleet/wave-1`.
@@ -124,9 +123,7 @@ def determine_copies(paths: list[str], repo_name: str) -> list[tuple[Path, Path]
             print(f"WARN: path not found in metarepo: {rel}", file=sys.stderr)
             continue
         # Map sources to conventional destinations inside the target repos
-        if src.match("templates/agent-kit"):
-            copies.append((src, Path("templates/agent-kit")))
-        elif src.match("contracts"):
+        if src.match("contracts"):
             # only pick the files we want to propagate now
             for f in src.glob("*.schema.json"):
                 if f.name == "agent.tool.schema.json":
@@ -219,7 +216,7 @@ def run(repo_single: str | None, paths: list[str], message: str, branch: str, dr
             print(f"  ✓ PR created for {name}")
 
 def main():
-    ap = argparse.ArgumentParser(description="Push agent-kit + contracts to fleet as PRs.")
+    ap = argparse.ArgumentParser(description="Push contracts to fleet as PRs.")
     ap.add_argument("--repo", help="single repo (e.g. heimgewebe/chronik)")
     ap.add_argument("--paths", nargs="+", default=[], help="paths to copy from metarepo")
     ap.add_argument("--message", default=PR_TITLE, help="commit message")
