@@ -12,7 +12,7 @@ repos:
     metrics:
       enable: false
   - name: commonthing
-    url: https://github.com/heimgewebe/commonthing
+    url: https://github.com/alexdermohr/commonthing
     default_branch: main
     domain: aussen
     scope: events

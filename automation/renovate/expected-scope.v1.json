@@ -5,9 +5,9 @@
   ],
   "expected_hosted_app_repositories": [],
   "expected_renovate_repositories": [
+    "alexdermohr/commonthing",
     "heimgewebe/audio",
     "heimgewebe/chronik",
-    "heimgewebe/commonthing",
     "heimgewebe/contracts-mirror",
     "heimgewebe/grabowski",
     "heimgewebe/heim-pc",
@@ -30,7 +30,7 @@
   "sources": {
     "fleet": {
       "path": "fleet/repos.yml",
-      "sha256": "36adab74da33db4513190661c4664ba00e78cf5661abb9a0026c36170d39ce20"
+      "sha256": "26c2411ea7ed900c4f76f575acd0435da14098ba4405571a119576cf018e5452"
     },
     "policy": {
       "path": "automation/renovate/dependency-updates.v1.yml",
@@ -41,17 +41,17 @@
     {
       "dependabot_version_updates": "disabled",
       "renovate_version_updates": "enabled",
+      "repository": "alexdermohr/commonthing"
+    },
+    {
+      "dependabot_version_updates": "disabled",
+      "renovate_version_updates": "enabled",
       "repository": "heimgewebe/audio"
     },
     {
       "dependabot_version_updates": "none",
       "renovate_version_updates": "enabled",
       "repository": "heimgewebe/chronik"
-    },
-    {
-      "dependabot_version_updates": "disabled",
-      "renovate_version_updates": "enabled",
-      "repository": "heimgewebe/commonthing"
     },
     {
       "dependabot_version_updates": "none",

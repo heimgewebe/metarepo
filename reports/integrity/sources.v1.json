@@ -13,8 +13,8 @@
       "enabled": true
     },
     {
-      "repo": "heimgewebe/commonthing",
-      "summary_url": "https://github.com/heimgewebe/commonthing/releases/download/integrity/summary.json",
+      "repo": "alexdermohr/commonthing",
+      "summary_url": "https://github.com/alexdermohr/commonthing/releases/download/integrity/summary.json",
       "enabled": true
     },
     {
