@@ -326,12 +326,12 @@ def validate_preset(preset: dict[str, Any]) -> None:
         },
         {
             "matchManagers": ["github-actions"],
-            "matchRepositories": ["heimgewebe/commonthing"],
+            "matchRepositories": ["alexdermohr/commonthing"],
             "enabled": False,
         },
         {
             "matchManagers": ["dockerfile", "docker-compose"],
-            "matchRepositories": ["heimgewebe/commonthing"],
+            "matchRepositories": ["alexdermohr/commonthing"],
             "matchFileNames": ["apps/**/Dockerfile", "infra/compose/**"],
             "enabled": False,
         },
@@ -559,6 +559,19 @@ def build_scope_projection(
     policy_path: Path,
 ) -> dict[str, Any]:
     owner = policy["github_owner"].strip()
+    fleet = _load_yaml(fleet_path, label="Fleet membership")
+    commonthing = [
+        item.get("url") for item in fleet.get("static", {}).get("include", [])
+        if isinstance(item, dict) and item.get("name") == "commonthing"
+    ]
+    if "commonthing" in active_fleet and commonthing != ["https://github.com/alexdermohr/commonthing"]:
+        raise PolicyError("unexpected commonthing Fleet repository identity")
+
+    def github_slug(name: str) -> str:
+        if name == "commonthing":
+            return "alexdermohr/commonthing"
+        return f"{owner}/{name}"
+
     prepared: list[str] = []
     enabled: list[str] = []
     ownership: list[dict[str, Any]] = []
@@ -571,7 +584,7 @@ def build_scope_projection(
     }
 
     def add_repo(name: str, dependabot_state: str, renovate_state: str) -> None:
-        full_name = f"{owner}/{name}"
+        full_name = github_slug(name)
         if renovate_state == "prepared":
             prepared.append(full_name)
         elif renovate_state == "enabled":
@@ -610,7 +623,7 @@ def build_scope_projection(
         )
 
     enabled = sorted(set(enabled))
-    if set(enabled) != {f"{owner}/{name}" for name in active_fleet}:
+    if set(enabled) != {github_slug(name) for name in active_fleet}:
         raise PolicyError("direct-cutover projection must enable Renovate for the complete active Fleet")
 
     return {

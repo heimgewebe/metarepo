@@ -72,7 +72,7 @@ def test_generated_consumers_use_audio_but_do_not_claim_integrity() -> None:
     source_map = {entry["repo"]: entry for entry in sources}
     assert "heimgewebe/hausKI-audio" not in source_map
     assert source_map["heimgewebe/audio"]["enabled"] is False
-    assert "heimgewebe/commonthing" in source_map
+    assert "alexdermohr/commonthing" in source_map
 
 
 

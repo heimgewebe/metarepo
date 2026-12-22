@@ -2,7 +2,7 @@
 static:
   include:
     - name: commonthing
-      url: "https://github.com/heimgewebe/commonthing"
+      url: "https://github.com/alexdermohr/commonthing"
       status: related
       fleet: true
     - name: schauwerk

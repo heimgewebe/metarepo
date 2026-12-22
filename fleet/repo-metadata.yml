@@ -16,6 +16,7 @@ repositories:
     metrics:
       enable: false
   commonthing:
+    url: https://github.com/alexdermohr/commonthing
     default_branch: main
     domain: aussen
     scope: events
