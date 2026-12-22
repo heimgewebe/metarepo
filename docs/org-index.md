@@ -8,7 +8,7 @@ Quelle: [`repos.yml`](../repos.yml).
 | --- | --- | --- | --- | --- | --- |
 | [audio](https://github.com/heimgewebe/audio) | main | audio | configuration-and-experiments | – | – |
 | [chronik](https://github.com/heimgewebe/chronik) | main | chronik | ingest | – | – |
-| [commonthing](https://github.com/heimgewebe/commonthing) | main | aussen | events | – | – |
+| [commonthing](https://github.com/alexdermohr/commonthing) | main | aussen | events | – | – |
 | [contracts-mirror](https://github.com/heimgewebe/contracts-mirror) | main | contracts | schema | – | – |
 | [grabowski](https://github.com/heimgewebe/grabowski) | main | operator | agent-execution-and-review | – | – |
 | [repoground](https://github.com/heimgewebe/repoground) | main | epistemic | codebase-context | – | – |
