@@ -44,3 +44,31 @@ def test_runtime_allows_only_exact_repoground_post_upgrade_commands() -> None:
         r"^bash /home/alex/\.local/share/renovate-fleet/current/automation/renovate/repoground-workflow-refresh\.sh$",
     ]
     assert resolved["matches"] == [True, True, False, False, False, False]
+
+
+def test_runtime_forwards_runner_git_config_entries_to_post_upgrade_commands() -> None:
+    """Renovate appends its git auth at GIT_CONFIG_COUNT; entry 0 must reach the child."""
+    script = (
+        "const config = require(process.argv[1]); "
+        "process.stdout.write(JSON.stringify(config.customEnvVariables ?? null));"
+    )
+    completed = subprocess.run(
+        ["node", "-e", script, str(RUNTIME_CONFIG)],
+        check=True,
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+    custom_env = json.loads(completed.stdout)
+    runner_text = (ROOT / "automation" / "renovate" / "run-fleet.sh").read_text(encoding="utf-8")
+    exported = {
+        line.split("=", 1)[0].removeprefix("export "): line.split("=", 1)[1]
+        for line in runner_text.splitlines()
+        if line.startswith("export GIT_CONFIG_")
+    }
+
+    assert exported["GIT_CONFIG_COUNT"] == "1"
+    assert custom_env == {
+        "GIT_CONFIG_KEY_0": exported["GIT_CONFIG_KEY_0"],
+        "GIT_CONFIG_VALUE_0": exported["GIT_CONFIG_VALUE_0"],
+    }
