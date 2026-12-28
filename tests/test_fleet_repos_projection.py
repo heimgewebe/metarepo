@@ -15,7 +15,7 @@ from wgx import repo_config
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "fleet" / "generate_repos_projection.py"
-PROJECTION_SEMANTIC_SHA256 = "5b65a49c7bd8006a722750f9ca0a79027c8f78d2bc10eadf19804cf9dd1e22d3"
+PROJECTION_SEMANTIC_SHA256 = "7374714b4cf4ba5cd4e19753334679cd2ef49a45c1f7c654aa9e2901f180cbd3"
 SPEC = importlib.util.spec_from_file_location("generate_repos_projection", SCRIPT)
 assert SPEC and SPEC.loader
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -67,13 +67,17 @@ def test_projection_preserves_legacy_consumer_shape() -> None:
         "contracts-mirror",
         "commonthing",
         "audio",
-        "semantAH",
         "wgx",
         "repoground",
+        "grabowski",
         "chronik",
     ]
     assert all(
-        item["url"].startswith("https://github.com/heimgewebe/")
+        item["url"] == (
+            "https://github.com/alexdermohr/commonthing"
+            if item["name"] == "commonthing"
+            else f"https://github.com/heimgewebe/{item['name']}"
+        )
         for item in projection["repos"]
     )
 

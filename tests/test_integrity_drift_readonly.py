@@ -77,7 +77,15 @@ def _run_guard(repo: Path) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     # Keep the fixture deterministic and exercise the portable python3 path,
     # independent of whether the development machine has uv in ~/.local/bin.
-    env["PATH"] = "/usr/bin:/bin"
+    # Expose only the actual utilities this fixture needs; uv must stay absent.
+    tools = repo.parent / "guard-tools"
+    tools.mkdir()
+    for name in ("dirname", "mktemp", "rm", "cmp", "diff"):
+        executable = shutil.which(name)
+        assert executable is not None, name
+        (tools / name).symlink_to(executable)
+    (tools / "python3").symlink_to(sys.executable)
+    env["PATH"] = str(tools)
     return subprocess.run(
         [BASH, "scripts/check-integrity-drift.sh"],
         cwd=repo,
@@ -155,3 +163,12 @@ def test_drift_guard_propagates_generator_failure_without_mutating_tracked_repor
     assert result.returncode == 7
     assert "Generator script failed" in result.stdout
     assert report.read_bytes() == original
+
+
+def test_committed_integrity_sources_match_active_fleet(tmp_path: Path) -> None:
+    """Prevent green PR CI from shipping stale integration discovery."""
+    candidate = tmp_path / "sources.v1.json"
+    result = _run_generator(ROOT, "--output", str(candidate))
+    assert result.returncode == 0, result.stderr
+    committed = ROOT / "reports" / "integrity" / "sources.v1.json"
+    assert candidate.read_bytes() == committed.read_bytes()

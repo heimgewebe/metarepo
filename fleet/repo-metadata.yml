@@ -16,6 +16,7 @@ repositories:
     metrics:
       enable: false
   commonthing:
+    url: https://github.com/alexdermohr/commonthing
     default_branch: main
     domain: aussen
     scope: events
@@ -31,12 +32,6 @@ repositories:
       profile_expected: false
     integrity:
       enabled: false
-  semantAH:
-    default_branch: main
-    domain: insights
-    scope: export
-    metrics:
-      enable: false
   wgx:
     default_branch: main
     domain: platform
@@ -47,6 +42,12 @@ repositories:
     default_branch: main
     domain: epistemic
     scope: codebase-context
+    metrics:
+      enable: false
+  grabowski:
+    default_branch: main
+    domain: operator
+    scope: agent-execution-and-review
     metrics:
       enable: false
   chronik:

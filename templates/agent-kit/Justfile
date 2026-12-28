@@ -1,7 +1,0 @@
-set shell := ["bash", "--noprofile", "--norc", "-euo", "pipefail", "-c"]
-
-agents_run:
-    uv run -m agents.graph
-
-agents_test:
-    uv run -m pytest

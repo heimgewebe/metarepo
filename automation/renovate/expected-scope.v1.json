@@ -5,17 +5,16 @@
   ],
   "expected_hosted_app_repositories": [],
   "expected_renovate_repositories": [
+    "alexdermohr/commonthing",
     "heimgewebe/audio",
     "heimgewebe/chronik",
-    "heimgewebe/commonthing",
     "heimgewebe/contracts-mirror",
+    "heimgewebe/grabowski",
     "heimgewebe/heim-pc",
     "heimgewebe/konvergenzregelkreis",
-    "heimgewebe/leitstand",
     "heimgewebe/metarepo",
-    "heimgewebe/plexer",
     "heimgewebe/repoground",
-    "heimgewebe/semantAH",
+    "heimgewebe/schauwerk",
     "heimgewebe/wgx"
   ],
   "kind": "renovate-fleet-scope-projection",
@@ -31,7 +30,7 @@
   "sources": {
     "fleet": {
       "path": "fleet/repos.yml",
-      "sha256": "055fbda9e55ab915d5d5a2035693a5cd601ce7c959ee184bb33f09f6205e8bd3"
+      "sha256": "26c2411ea7ed900c4f76f575acd0435da14098ba4405571a119576cf018e5452"
     },
     "policy": {
       "path": "automation/renovate/dependency-updates.v1.yml",
@@ -39,6 +38,11 @@
     }
   },
   "version_update_ownership": [
+    {
+      "dependabot_version_updates": "disabled",
+      "renovate_version_updates": "enabled",
+      "repository": "alexdermohr/commonthing"
+    },
     {
       "dependabot_version_updates": "disabled",
       "renovate_version_updates": "enabled",
@@ -50,14 +54,14 @@
       "repository": "heimgewebe/chronik"
     },
     {
-      "dependabot_version_updates": "disabled",
+      "dependabot_version_updates": "none",
       "renovate_version_updates": "enabled",
-      "repository": "heimgewebe/commonthing"
+      "repository": "heimgewebe/contracts-mirror"
     },
     {
       "dependabot_version_updates": "none",
       "renovate_version_updates": "enabled",
-      "repository": "heimgewebe/contracts-mirror"
+      "repository": "heimgewebe/grabowski"
     },
     {
       "dependabot_version_updates": "none",
@@ -70,19 +74,9 @@
       "repository": "heimgewebe/konvergenzregelkreis"
     },
     {
-      "dependabot_version_updates": "none",
-      "renovate_version_updates": "enabled",
-      "repository": "heimgewebe/leitstand"
-    },
-    {
       "dependabot_version_updates": "disabled",
       "renovate_version_updates": "enabled",
       "repository": "heimgewebe/metarepo"
-    },
-    {
-      "dependabot_version_updates": "none",
-      "renovate_version_updates": "enabled",
-      "repository": "heimgewebe/plexer"
     },
     {
       "dependabot_version_updates": "disabled",
@@ -92,7 +86,7 @@
     {
       "dependabot_version_updates": "none",
       "renovate_version_updates": "enabled",
-      "repository": "heimgewebe/semantAH"
+      "repository": "heimgewebe/schauwerk"
     },
     {
       "dependabot_version_updates": "none",
@@ -118,11 +112,10 @@
       "repositories": [
         "chronik",
         "contracts-mirror",
+        "grabowski",
         "heim-pc",
         "konvergenzregelkreis",
-        "leitstand",
-        "plexer",
-        "semantAH",
+        "schauwerk",
         "wgx"
       ],
       "selector": "remaining-eligible-active-fleet"

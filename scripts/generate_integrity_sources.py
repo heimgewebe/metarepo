@@ -165,8 +165,9 @@ def main(argv: list[str] | None = None) -> None:
         # Metadata may explicitly disable integrity for one Fleet member. The
         # generated repos.yml is consulted only by the compatibility fallback.
 
-        # Use default owner for all repos (per-repo owner override not currently supported)
         owner = default_owner
+        if repo_name == "commonthing" and config.get("url") == "https://github.com/alexdermohr/commonthing":
+            owner = "alexdermohr"
         full_repo_name = f"{owner}/{repo_name}"
 
         if full_repo_name in seen_repos:

@@ -29,24 +29,23 @@ def _inputs():
 
 def test_current_policy_preset_baseline_and_projection_are_valid() -> None:
     projection, summary = renovate_policy.validate_all()
-    assert summary == {"active_fleet_count": 12, "explicit_rollout_count": 4}
+    assert summary == {"active_fleet_count": 11, "explicit_rollout_count": 4}
     assert projection["runtime_mode"] == "self-hosted-heim-pc"
     assert projection["credential_source"] == "gh-auth-token-transient"
     assert projection["expected_hosted_app_repositories"] == []
     assert projection["prepared_repositories"] == []
-    assert len(projection["expected_renovate_repositories"]) == 12
+    assert len(projection["expected_renovate_repositories"]) == 11
     assert set(projection["expected_renovate_repositories"]) == {
-        "heimgewebe/commonthing",
+        "alexdermohr/commonthing",
         "heimgewebe/metarepo",
         "heimgewebe/wgx",
         "heimgewebe/contracts-mirror",
         "heimgewebe/audio",
-        "heimgewebe/semantAH",
         "heimgewebe/chronik",
         "heimgewebe/repoground",
+        "heimgewebe/schauwerk",
+        "heimgewebe/grabowski",
         "heimgewebe/konvergenzregelkreis",
-        "heimgewebe/leitstand",
-        "heimgewebe/plexer",
         "heimgewebe/heim-pc",
     }
     committed = json.loads(
@@ -122,12 +121,12 @@ def test_shared_preset_keeps_governed_dependency_lanes_out_of_generic_renovate()
         },
         {
             "matchManagers": ["github-actions"],
-            "matchRepositories": ["heimgewebe/commonthing"],
+            "matchRepositories": ["alexdermohr/commonthing"],
             "enabled": False,
         },
         {
             "matchManagers": ["dockerfile", "docker-compose"],
-            "matchRepositories": ["heimgewebe/commonthing"],
+            "matchRepositories": ["alexdermohr/commonthing"],
             "matchFileNames": ["apps/**/Dockerfile", "infra/compose/**"],
             "enabled": False,
         },
@@ -238,8 +237,14 @@ def test_shared_preset_disables_weltgewebe_deployment_image_managers() -> None:
     _, _, preset = _inputs()
     assert any(
         rule.get("matchManagers") == ["dockerfile", "docker-compose"]
-        and rule.get("matchRepositories") == ["heimgewebe/commonthing"]
+        and rule.get("matchRepositories") == ["alexdermohr/commonthing"]
         and rule.get("matchFileNames") == ["apps/**/Dockerfile", "infra/compose/**"]
         and rule.get("enabled") is False
         for rule in preset["packageRules"]
     )
+def test_commonthing_does_not_inherit_the_default_owner(tmp_path: Path) -> None:
+    source = (ROOT / "fleet/repos.yml").read_text(encoding="utf-8")
+    fleet = tmp_path / "repos.yml"
+    fleet.write_text(source.replace("alexdermohr/commonthing", "other/commonthing"), encoding="utf-8")
+    with pytest.raises(renovate_policy.PolicyError, match="commonthing Fleet repository identity"):
+        renovate_policy.validate_all(fleet_path=fleet)

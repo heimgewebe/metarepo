@@ -16,7 +16,8 @@ def test_audio_is_canonical_fleet_member_and_deleted_donor_is_not_in_scope() -> 
     active = repo_config.active_fleet_names(fleet)
     assert "audio" in active
     assert "hausKI-audio" not in active
-    assert len(active) == 12
+    assert len(active) == 11
+    assert active.count("commonthing") == 1
     static_names = {
         entry["name"]
         for entry in fleet["static"]["include"]
@@ -71,7 +72,7 @@ def test_generated_consumers_use_audio_but_do_not_claim_integrity() -> None:
     source_map = {entry["repo"]: entry for entry in sources}
     assert "heimgewebe/hausKI-audio" not in source_map
     assert source_map["heimgewebe/audio"]["enabled"] is False
-    assert "heimgewebe/commonthing" in source_map
+    assert "alexdermohr/commonthing" in source_map
 
 
 

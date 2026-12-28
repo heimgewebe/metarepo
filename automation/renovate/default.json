@@ -74,7 +74,7 @@
         "github-actions"
       ],
       "matchRepositories": [
-        "heimgewebe/commonthing"
+        "alexdermohr/commonthing"
       ],
       "enabled": false
     },
@@ -85,7 +85,7 @@
         "docker-compose"
       ],
       "matchRepositories": [
-        "heimgewebe/commonthing"
+        "alexdermohr/commonthing"
       ],
       "enabled": false,
       "matchFileNames": [

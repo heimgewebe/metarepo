@@ -1,16 +1,15 @@
 # Push to Fleet (Wave-1)
 
-**Ziel:** `agent-kit` + Contracts in Ziel-Repos als PR ausrollen.
+**Ziel:** Contracts in Ziel-Repos als PR ausrollen.
 
 > **Hinweis:** `push_template.py` benötigt **PyYAML**. Lokal:  \
 > `python3 -m pip install --user pyyaml`  \
-> Just-Targets: `just fleet.push-dry repo=ORG/REPO` (Trockenlauf) oder `just fleet.push[-all]`.
+> Just-Targets: `just fleet-push-dry ORG/REPO` (Trockenlauf) oder `just fleet-push-all`.
 
 ## Voraussetzungen
 - GitHub CLI `gh` (`gh auth status` = ok)
 - Python ≥ 3.11
 - In diesem Repo vorhanden:
-  - `templates/agent-kit/**`
   - `contracts/agent.tool.schema.json`
 
 ## Repos konfigurieren
@@ -32,19 +31,18 @@ dürfen nicht erneut als Fleet-Ziel eingetragen werden.
 ## Ausführen
 Ein Repo:
 ```bash
-just fleet.push repo=heimgewebe/semantAH
+just fleet-push heimgewebe/semantAH
 ```
 
 Alle Repos:
 ```bash
-just fleet.push-all
+just fleet-push-all
 ```
 
 ## Was passiert
 1. `gh repo clone` in ein Temp-Verzeichnis
-2. Branch `feat/agents-and-contracts-wave-1` anlegen
+2. Branch `feat/contracts-wave-1` anlegen
 3. Kopieren:
-   - `templates/agent-kit/**` → `<repo>/templates/agent-kit/**`
    - `contracts/agent.tool.schema.json` → `<repo>/contracts/agent.tool.schema.json`
    - **wenn Repo = `chronik`**: zusätzlich `contracts/intent.event.schema.json`
 4. Commit & Push
@@ -52,4 +50,4 @@ just fleet.push-all
 
 ## Hinweise
 - Idempotent für wiederholtes Ausrollen (überschreibt nur unterhalb der Zielpfade).
-- Kein Build/CI-Eingriff im Zielrepo, außer es gibt bereits agent-bezogene CI.
+- Der Rollout ändert nur die aufgeführten Contract-Dateien.

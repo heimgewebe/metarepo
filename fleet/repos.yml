@@ -2,18 +2,21 @@
 static:
   include:
     - name: commonthing
-      url: "https://github.com/heimgewebe/commonthing"
+      url: "https://github.com/alexdermohr/commonthing"
       status: related
+      fleet: true
+    - name: schauwerk
+      url: "https://github.com/heimgewebe/schauwerk"
+      status: related
+      fleet: true
 
 repos:
   - name: metarepo
   - name: wgx
   - name: contracts-mirror
   - name: audio
-  - name: semantAH
   - name: chronik
   - name: repoground
+  - name: grabowski
   - name: konvergenzregelkreis
-  - name: leitstand
-  - name: plexer
   - name: heim-pc
