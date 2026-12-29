@@ -40,9 +40,9 @@ def _fake_npx(path: Path) -> None:
         "printf '%s\\n' \"${PATH}\" > \"${CAPTURE_DIR}/path\"\n"
         "printf '%s\\n' \"${XDG_RUNTIME_DIR}\" > \"${CAPTURE_DIR}/xdg-runtime-dir\"\n"
         "printf '%s\\n' \"${DBUS_SESSION_BUS_ADDRESS}\" > \"${CAPTURE_DIR}/dbus-address\"\n"
-        "printf '%s\\n' \"${GIT_CONFIG_COUNT}\" > \"${CAPTURE_DIR}/git-config-count\"\n"
-        "printf '%s\\n' \"${GIT_CONFIG_KEY_0}\" > \"${CAPTURE_DIR}/git-config-key\"\n"
-        "printf '%s\\n' \"${GIT_CONFIG_VALUE_0}\" > \"${CAPTURE_DIR}/git-config-value\"\n"
+        "printf '%s\\n' \"${GIT_CONFIG_COUNT-unset}\" > \"${CAPTURE_DIR}/git-config-count\"\n"
+        "printf '%s\\n' \"${GIT_CONFIG_KEY_0-unset}\" > \"${CAPTURE_DIR}/git-config-key\"\n"
+        "printf '%s\\n' \"${GIT_CONFIG_PARAMETERS-unset}\" > \"${CAPTURE_DIR}/git-config-parameters\"\n"
         "git config --get core.hooksPath > \"${CAPTURE_DIR}/git-hooks-path\"\n",
     )
 
@@ -62,9 +62,11 @@ def _assert_runtime_contract(
     assert (capture / "dbus-address").read_text(encoding="utf-8") == (
         f"unix:path={expected_runtime_dir}/bus\n"
     )
-    assert (capture / "git-config-count").read_text(encoding="utf-8") == "1\n"
-    assert (capture / "git-config-key").read_text(encoding="utf-8") == "core.hooksPath\n"
-    assert (capture / "git-config-value").read_text(encoding="utf-8") == "/dev/null\n"
+    assert (capture / "git-config-count").read_text(encoding="utf-8") == "unset\n"
+    assert (capture / "git-config-key").read_text(encoding="utf-8") == "unset\n"
+    assert (capture / "git-config-parameters").read_text(encoding="utf-8") == (
+        "'core.hooksPath=/dev/null'\n"
+    )
     assert (capture / "git-hooks-path").read_text(encoding="utf-8") == "/dev/null\n"
 
 
@@ -75,8 +77,8 @@ def test_runner_defaults_to_system_npx_and_forwards_runtime_contract(tmp_path: P
     assert 'DEFAULT_NPX_BIN="/run/current-system/sw/bin/npx"' in runner_text
     assert 'export PATH="${RENOVATE_TOOL_PATH:-${DEFAULT_TOOL_PATH}}"' in runner_text
     assert 'export DBUS_SESSION_BUS_ADDRESS="unix:path=${RUNTIME_DIR}/bus"' in runner_text
-    assert 'export GIT_CONFIG_KEY_0=core.hooksPath' in runner_text
-    assert 'export GIT_CONFIG_VALUE_0=/dev/null' in runner_text
+    assert 'export GIT_CONFIG_PARAMETERS="\'core.hooksPath=/dev/null\'"' in runner_text
+    assert "export GIT_CONFIG_COUNT" not in runner_text
     assert 'exec "${NPX_BIN}" --yes "renovate@${RENOVATE_VERSION}" "$@"' in runner_text
 
     fake_bin = tmp_path / "bin"

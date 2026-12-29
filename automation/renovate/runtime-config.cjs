@@ -21,6 +21,11 @@ module.exports = {
   requireConfig: "optional",
   forkProcessing: "disabled",
   platformCommit: "enabled",
+  // Renovate forwards only allowlisted parent variables to post-upgrade
+  // commands. Keep the runner's hook override (run-fleet.sh) for them too.
+  customEnvVariables: {
+    GIT_CONFIG_PARAMETERS: "'core.hooksPath=/dev/null'",
+  },
   allowedCommands: [
     "^bash /home/alex/\\.local/share/renovate-fleet/current/automation/renovate/repoground-lock-coupling\\.sh$",
     "^bash /home/alex/\\.local/share/renovate-fleet/current/automation/renovate/repoground-workflow-refresh\\.sh$",
