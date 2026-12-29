@@ -24,9 +24,16 @@ fi
 # Renovate runs in fresh clones. Host-wide hooks are workstation policy for
 # interactive checkouts and must not interfere with the bot's own branch
 # lifecycle, especially remote branch cleanup.
-export GIT_CONFIG_COUNT=1
-export GIT_CONFIG_KEY_0=core.hooksPath
-export GIT_CONFIG_VALUE_0=/dev/null
+# Use GIT_CONFIG_PARAMETERS instead of numbered GIT_CONFIG_COUNT entries:
+# Renovate appends its own git auth entries starting at an inherited
+# GIT_CONFIG_COUNT, and when it builds post-upgrade command environments the
+# inherited count overrides its generated one, hiding the auth entries. Drop
+# any inherited numbered entries so Renovate's auth starts at index 0.
+while IFS= read -r git_config_var; do
+  unset "${git_config_var}"
+done < <(compgen -e | grep -E '^GIT_CONFIG_(COUNT|KEY_[0-9]+|VALUE_[0-9]+)$' || true)
+unset git_config_var
+export GIT_CONFIG_PARAMETERS="'core.hooksPath=/dev/null'"
 
 [[ "${NPX_BIN}" == /* && -x "${NPX_BIN}" ]] || {
   echo "RENOVATE_NPX_BIN must name an executable absolute path: ${NPX_BIN}" >&2

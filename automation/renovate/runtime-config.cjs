@@ -21,14 +21,10 @@ module.exports = {
   requireConfig: "optional",
   forkProcessing: "disabled",
   platformCommit: "enabled",
-  // run-fleet.sh exports GIT_CONFIG_COUNT=1 with KEY_0/VALUE_0 (core.hooksPath).
-  // Renovate continues that numbering for its own git auth entries when it runs
-  // post-upgrade commands, but forwards only allowlisted parent variables.
-  // Without KEY_0/VALUE_0 here every git call in a post-upgrade task fails with
-  // "missing config key GIT_CONFIG_KEY_0".
+  // Renovate forwards only allowlisted parent variables to post-upgrade
+  // commands. Keep the runner's hook override (run-fleet.sh) for them too.
   customEnvVariables: {
-    GIT_CONFIG_KEY_0: "core.hooksPath",
-    GIT_CONFIG_VALUE_0: "/dev/null",
+    GIT_CONFIG_PARAMETERS: "'core.hooksPath=/dev/null'",
   },
   allowedCommands: [
     "^bash /home/alex/\\.local/share/renovate-fleet/current/automation/renovate/repoground-lock-coupling\\.sh$",
